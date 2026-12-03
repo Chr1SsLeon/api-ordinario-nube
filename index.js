@@ -7,7 +7,7 @@ const PORT = process.env.PORT || 3000;
 app.get('/', (req, res) => {
   res.json({
     mensaje: 'Backend de prueba corriendo correctamente',
-    version: '1.0',
+    version: '2.0',
     curso: 'Infraestructura y Cómputo en la Nube',
     hora_servidor: new Date().toISOString()
   });

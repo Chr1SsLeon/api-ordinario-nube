@@ -1,4 +1,4 @@
-# Imagen base: Node.js LTS sobre Alpine Linux (ligera y segura)
+# Imagen base: Node.js LTS sobre Alpine Linux
 FROM node:24-alpine
 
 # Directorio de trabajo dentro del contenedor
