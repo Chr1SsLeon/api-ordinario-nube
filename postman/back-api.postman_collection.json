@@ -1,0 +1,70 @@
+{
+  "info": {
+    "name": "API Ordinario - Infraestructura y Cómputo en la Nube",
+    "description": "Pruebas de la API desplegada en Azure Web App for Containers mediante GitHub Actions.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://api-ordinario-nube-2026-aahze3hxarczg5hj.westus2-01.azurewebsites.net",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "GET / - Bienvenida",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/",
+          "host": ["{{baseUrl}}"],
+          "path": [""]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Código de estado 200', () => pm.response.to.have.status(200));",
+              "pm.test('Responde con el mensaje de bienvenida', () => {",
+              "  const body = pm.response.json();",
+              "  pm.expect(body).to.have.property('mensaje');",
+              "  pm.expect(body).to.have.property('hora_servidor');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /api/saludo/:nombre - Saludo",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/saludo/Chris",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "saludo", "Chris"]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Código de estado 200', () => pm.response.to.have.status(200));",
+              "pm.test('El saludo incluye el nombre', () => {",
+              "  pm.expect(pm.response.json().mensaje).to.include('Chris');",
+              "});"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
